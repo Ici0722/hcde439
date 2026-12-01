@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Chinchilla — Nightlight</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        margin: 0;
+        background: #000000;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        background: #000000;
+        color: #f4f2ed;
+        font-family: "Inclusive Sans", sans-serif;
+      }
+
+      /* Header */
+
+      header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+        padding: 32px 4%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+        pointer-events: none;
+      }
+
+      /* Arduino connection */
+
+      .connection {
+        grid-column: 1;
+        justify-self: start;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      #connectButton {
+        background: none;
+        border: none;
+        padding: 0;
+        color: #f4f2ed;
+        font-family: inherit;
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      #connectButton:hover {
+        opacity: 0.6;
+      }
+
+      #connectButton:disabled {
+        opacity: 0.5;
+        text-decoration: none;
+        cursor: default;
+      }
+
+      #status {
+        margin: 0;
+        color: #909090;
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: left;
+      }
+
+      /* Centered nightlight status */
+
+      .readout {
+        grid-column: 2;
+        justify-self: center;
+        margin: 0;
+        color: #d6cbb9;
+        font-size: 13px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      /* Interaction instructions */
+
+      .instructions {
+        grid-column: 3;
+        justify-self: end;
+        color: #909090;
+        font-size: 12px;
+        line-height: 1.9;
+        text-align: right;
+      }
+
+      .instructions p {
+        margin: 0;
+      }
+
+      /* Nightlight canvas */
+
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 100px 0 20px;
+      }
+
+      #canvas-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: min(
+          92vw,
+          1100px,
+          calc((100svh - 120px) * 4 / 3)
+        );
+        margin: 0 auto;
+
+        /* Fade the edges into the black background. */
+
+        mask-image:
+          linear-gradient(
+            to right,
+            transparent 0%,
+            black 15%,
+            black 85%,
+            transparent 100%
+          ),
+          linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 10%,
+            black 84%,
+            transparent 100%
+          );
+
+        mask-composite: intersect;
+      }
+
+      canvas {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+        cursor: pointer;
+      }
+
+      /* Responsive layout */
+
+      @media (max-width: 900px) {
+        header {
+          position: relative;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+          padding: 24px 6%;
+        }
+
+        .connection {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .instructions {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: end;
+          text-align: right;
+          font-size: 11px;
+        }
+
+        .readout {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          font-size: 12px;
+        }
+
+        main {
+          min-height: 0;
+          padding: 10px 0;
+        }
+
+        #canvas-container {
+          width: min(100%, 760px);
+        }
+      }
+
+      /* Accessibility */
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="connection">
+        <button id="connectButton">
+          Connect Arduino ↗
+        </button>
+
+        <p id="status" aria-live="polite">
+          Arduino not connected
+        </p>
+      </div>
+
+      <p class="readout" id="readout">
+        Vanilla · 50% · LED OFF
+      </p>
+
+      <div class="instructions">
+        <p>Turn the dial to adjust brightness.</p>
+        <p>Press the physical button to change colors.</p>
+        <p>Tap your chinchilla to turn the light on or off.</p>
+      </div>
+    </header>
+
+    <main>
+      <div id="canvas-container"></div>
+    </main>
+
+    <script src="sketch.js"></script>
+  </body>
+</html>
