@@ -3,19 +3,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Assignment 6: Talking to the Web! - HCDE 439</title>
 
-    <link
-      href="style.css"
-      rel="stylesheet"
-      type="text/css"
-    />
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
@@ -28,28 +20,18 @@
 
     <div class="header">
       <p>
-        For this assignment, I built an interactive
-        chinchilla nightlight using an Arduino Uno,
-        a potentiometer, a push button, an RGB LED,
-        and a p5.js webpage.
+        For this assignment, I created an interactive
+        chinchilla nightlight inspired by animal-shaped
+        silicone lamps and softly glowing illustrations.
 
-        I was inspired by animal-shaped silicone
-        nightlights and illustrations of softly
-        glowing creatures.
+        I wanted to create something that feels like
+        a little companion rather than a traditional
+        Arduino control panel.
 
-        I wanted to create a digital companion
-        that feels like a small nightlight rather
-        than a traditional Arduino control panel.
-
-        The potentiometer controls the brightness
-        of the virtual chinchilla, while the push
-        button changes its color. Clicking the
-        chinchilla on the webpage turns both the
-        virtual light and the physical RGB LED
-        on or off.
-
-        The Arduino and webpage communicate with
-        each other through WebSerial.
+        The physical potentiometer adjusts the brightness,
+        the push button changes the color, and clicking
+        the chinchilla turns both the virtual nightlight
+        and the physical RGB LED on or off.
       </p>
     </div>
 
@@ -62,206 +44,41 @@
     <figure>
       <img
         src="chinchilla.png"
-        alt="A softly glowing chinchilla-shaped nightlight"
+        alt="Glowing chinchilla-shaped silicone nightlight"
       />
 
       <figcaption>
-        Figure 1. The visual concept for my virtual
-        chinchilla nightlight. I wanted to recreate
-        the soft glow and rounded appearance of a
-        silicone nightlight on a dark background.
-
-        The image was generated with ChatGPT
-        based on my visual references and
-        refined through several iterations.
+        My nightlight concept, inspired by silicone lamps
+        and their soft, warm glow.
+        The image was generated using ChatGPT.
       </figcaption>
     </figure>
 
 
     <h2>01. Schematic</h2>
 
-    <p>
-      My circuit uses two input devices and
-      one output device.
-
-      The potentiometer and push button provide
-      physical inputs, while the RGB LED provides
-      a physical output controlled by the webpage.
-    </p>
-
-    <p>
-      The potentiometer connects to Arduino 5V
-      and GND, with its middle pin connected to A0.
-
-      The push button connects between digital
-      pin D2 and GND.
-
-      I used Arduino's internal pull-up resistor
-      for the button, so an additional external
-      resistor was not needed.
-    </p>
-
-    <p>
-      The red, green, and blue channels of the
-      RGB LED connect to PWM pins D9, D10, and
-      D11, respectively.
-
-      Each channel has its own 330Ω
-      current-limiting resistor.
-
-      The common cathode connects to GND.
-    </p>
-
     <figure>
       <img
         src="a6 schematic.png"
-        alt="Schematic of the potentiometer, push button, and RGB LED circuit"
+        alt="Arduino schematic with potentiometer, push button, and RGB LED"
       />
 
       <figcaption>
-        Figure 2. My circuit schematic showing
-        the Arduino Uno, potentiometer, push
-        button, RGB LED, and three 330Ω resistors.
-
-        I used separate PWM pins for each RGB
-        channel so that Arduino can produce
-        different colors by adjusting the
-        individual channel intensities.
+        My schematic with two inputs and one output.
+        The potentiometer connects to A0, the button
+        connects to D2, and the RGB LED connects to
+        D9, D10, and D11 through separate resistors.
       </figcaption>
     </figure>
 
 
-    <h2>02. Resistor Calculations</h2>
+    <h3>Resistor Calculations</h3>
 
     <p>
-      I used three 330Ω resistors to limit
-      the current flowing through the red,
-      green, and blue channels of the RGB LED.
-
-      Since the three channels can operate
-      independently, each channel needs its
-      own current-limiting resistor.
-    </p>
-
-    <p>
-      I used Ohm's Law to calculate the
-      required resistance, assuming a 5V
-      Arduino output and a target current
-      of 10mA per LED channel.
-    </p>
-
-    <p>
-      R = (Vsource − Vf) / I
-    </p>
-
-
-    <h3>Red LED Channel</h3>
-
-    <p>
-      I assumed a forward voltage of approximately
-      2V for the red LED channel.
-    </p>
-
-    <p>R = (5V − 2V) / 0.01A</p>
-
-    <p>
-      <strong>R = 300Ω</strong>
-    </p>
-
-    <p>
-      I selected a 330Ω resistor because it
-      was available in my kit and provides
-      a slightly lower current than my
-      target of 10mA.
-    </p>
-
-    <p>I = (5V − 2V) / 330Ω</p>
-
-    <p>
-      <strong>I ≈ 9.09mA</strong>
-    </p>
-
-
-    <h3>Green LED Channel</h3>
-
-    <p>
-      I assumed a forward voltage of
-      approximately 3V for the green
-      LED channel.
-    </p>
-
-    <p>R = (5V − 3V) / 0.01A</p>
-
-    <p>
-      <strong>R = 200Ω</strong>
-    </p>
-
-    <p>
-      I used a 330Ω resistor instead of
-      200Ω because it limits the current
-      to a lower value.
-    </p>
-
-    <p>I = (5V − 3V) / 330Ω</p>
-
-    <p>
-      <strong>I ≈ 6.06mA</strong>
-    </p>
-
-
-    <h3>Blue LED Channel</h3>
-
-    <p>
-      I assumed a forward voltage of
-      approximately 3V for the blue
-      LED channel.
-    </p>
-
-    <p>R = (5V − 3V) / 0.01A</p>
-
-    <p>
-      <strong>R = 200Ω</strong>
-    </p>
-
-    <p>
-      I also selected a 330Ω resistor
-      for this channel.
-    </p>
-
-    <p>I = (5V − 3V) / 330Ω</p>
-
-    <p>
-      <strong>I ≈ 6.06mA</strong>
-    </p>
-
-
-    <h3>Total Estimated LED Current</h3>
-
-    <p>
-      If all three LED channels operate
-      at their maximum PWM values,
-      their estimated combined current is:
-    </p>
-
-    <p>
-      Itotal = 9.09mA + 6.06mA + 6.06mA
-    </p>
-
-    <p>
-      <strong>Itotal ≈ 21.21mA</strong>
-    </p>
-
-    <p>
-      This current is distributed across
-      three separate Arduino output pins.
-
-      Each individual pin remains below
-      the Arduino Uno's recommended
-      20mA operating current.
-
-      These calculations use assumed LED
-      forward voltages rather than measured
-      values from my specific RGB LED.
+      I did not bring any 220Ω resistors, so I used
+      three 330Ω resistors instead. The higher resistance
+      reduces the current through each RGB channel
+      while still allowing the LED to light up.
     </p>
 
     <figure>
@@ -271,168 +88,55 @@
       />
 
       <figcaption>
-        Figure 3. My resistor calculations
-        for the three RGB LED channels.
-
-        I selected 330Ω resistors for all
-        three channels to limit their current
-        and protect the LEDs.
+        My estimated current calculations for each
+        RGB channel using Ohm's Law and assumed
+        LED forward voltages.
       </figcaption>
     </figure>
-
-
-    <h3>Potentiometer</h3>
-
-    <p>
-      The potentiometer has a nominal total
-      resistance of 10kΩ, assuming the
-      component is the standard 10kΩ model.
-
-      This resistance is a property of
-      the component rather than a value
-      I calculated or added externally.
-    </p>
-
-    <p>
-      The potentiometer acts as a voltage
-      divider, allowing its middle pin to
-      provide an adjustable voltage between
-      0V and 5V.
-    </p>
-
-    <p>
-      Assuming a total resistance of 10kΩ,
-      the current through the potentiometer is:
-    </p>
-
-    <p>I = 5V / 10,000Ω</p>
-
-    <p>
-      <strong>I ≈ 0.5mA</strong>
-    </p>
 
 
     <h3>Internal Pull-up Resistor</h3>
 
     <p>
-      I used INPUT_PULLUP for the push button.
+      I used INPUT_PULLUP for the push button,
+      which enables Arduino's internal pull-up resistor.
 
-      This enables an internal pull-up resistor
-      inside the Arduino, keeping the input
-      HIGH when the button is not pressed.
+      This keeps D2 HIGH when the button is released
+      and LOW when the button is pressed.
 
-      When the button is pressed, D2 connects
-      to GND and Arduino reads LOW.
-
-      This prevents the input from floating
-      without requiring another external resistor.
+      Therefore, I did not need an additional
+      external resistor for the button.
     </p>
 
 
-    <h2>03. Circuit Implementation</h2>
-
-    <p>
-      I assembled the circuit on a breadboard
-      using an Arduino Uno, a potentiometer,
-      a push button, an RGB LED, three 330Ω
-      resistors, and jumper wires.
-    </p>
-
-    <p>
-      <strong>Potentiometer:</strong>
-      The two outer pins connect to 5V and
-      GND, while the middle pin connects to A0.
-    </p>
-
-    <p>
-      <strong>Push Button:</strong>
-      One side connects to D2 and the other
-      side connects to GND.
-    </p>
-
-    <p>
-      <strong>RGB LED:</strong>
-      The red channel connects to D9,
-      the green channel connects to D10,
-      and the blue channel connects to D11.
-
-      Each channel connects through a
-      separate 330Ω resistor.
-
-      The common cathode connects to GND.
-    </p>
-
-    <p>
-      All components share the Arduino's
-      ground reference.
-
-      The USB connection supplies power
-      and allows serial communication
-      between the Arduino and my computer.
-    </p>
+    <h2>02. Circuit Implementation</h2>
 
     <figure>
       <img
         src="a6 circuit.png"
-        alt="Completed Arduino breadboard circuit with potentiometer, button, and RGB LED"
+        alt="Completed Arduino breadboard circuit"
       />
 
       <figcaption>
-        Figure 4. My completed breadboard circuit.
-
-        The potentiometer controls the virtual
-        nightlight's brightness, and the push
-        button changes its color.
-
-        The RGB LED receives commands from
-        the webpage through the Arduino.
+        My completed circuit with a potentiometer,
+        push button, RGB LED, and three 330Ω resistors.
+        Each RGB channel has its own resistor,
+        and all components share a common ground.
       </figcaption>
     </figure>
 
 
-    <h2>04. Firmware</h2>
+    <h2>03. Firmware</h2>
 
     <p>
-      The Arduino firmware reads the
-      potentiometer using analogRead()
-      and the push button using digitalRead().
+      Arduino's 10-bit analog input provides
+      2<sup>10</sup> = 1024 possible values,
+      giving analogRead() a range of 0–1023.
 
-      Arduino sends the potentiometer
-      reading and current color mode
-      to the webpage at 9600 baud.
+      The RGB LED uses 8-bit PWM values from
+      0 to 255 (2<sup>8</sup> − 1) to control
+      the intensity of each color channel.
     </p>
-
-    <p>
-      I used a comma to separate the
-      two values so that the webpage
-      can identify each input.
-    </p>
-
-    <p>
-      For example, a message of 512,2
-      represents a potentiometer reading
-      of 512 and color mode 2.
-    </p>
-
-    <p>
-      The firmware also receives commands
-      from the webpage to control the
-      physical RGB LED.
-    </p>
-
-
-    <h3>Serial Commands</h3>
-
-    <p><strong>0:</strong> Turn off the RGB LED.</p>
-
-    <p><strong>1:</strong> Vanilla — warm yellow.</p>
-
-    <p><strong>2:</strong> Dream — purple.</p>
-
-    <p><strong>3:</strong> Ocean — turquoise.</p>
-
-    <p><strong>4:</strong> Peach — pink.</p>
-
 
     <pre><code>// Assign the potentiometer to analog pin A0.
 const int potPin = A0;
@@ -469,16 +173,17 @@ unsigned long lastSendTime = 0;
 
 // Define four RGB colors for the nightlight.
 const int colors[4][3] = {
-  // Define the warm Vanilla color.
+
+  // Warm yellow for Vanilla.
   {255, 180, 100},
 
-  // Define the purple Dream color.
+  // Purple for Dream.
   {180, 100, 255},
 
-  // Define the turquoise Ocean color.
+  // Turquoise for Ocean.
   {80, 255, 220},
 
-  // Define the pink Peach color.
+  // Pink for Peach.
   {255, 100, 150}
 };
 
@@ -536,7 +241,7 @@ void loop() {
     lastDebounceTime = millis();
   }
 
-  // Check whether the reading has remained stable.
+  // Wait for a stable reading to avoid button bounce.
   if (millis() - lastDebounceTime &gt;= debounceDelay) {
 
     // Check whether the stable button state has changed.
@@ -548,7 +253,7 @@ void loop() {
       // Detect when the button is pressed.
       if (buttonState == LOW) {
 
-        // Cycle through the four available colors.
+        // Use modulo 4 to cycle between modes 0 and 3.
         colorMode = (colorMode + 1) % 4;
       }
     }
@@ -588,7 +293,7 @@ void loop() {
     // Check whether the command selects a color.
     } else if (command &gt;= '1' &amp;&amp; command &lt;= '4') {
 
-      // Convert the command into a color array index.
+      // Convert commands 1–4 into array indices 0–3.
       int index = command - '1';
 
       // Apply the selected RGB color.
@@ -598,124 +303,33 @@ void loop() {
 }</code></pre>
 
 
-    <h2>05. Interactive Webpage</h2>
+    <h2>04. Interactive Webpage</h2>
 
     <p>
-      I created an interactive webpage using
-      HTML, CSS, JavaScript, and p5.js.
+      I used map() to convert the potentiometer reading
+      from 0–1023 to a displayed percentage of 0–100%
+      and a brightness multiplier of 0.08–1.25.
 
-      Rather than designing a traditional
-      control panel with multiple switches,
-      I wanted the chinchilla itself to
-      become the interactive object.
+      The minimum multiplier keeps the nightlight
+      slightly visible at its lowest setting.
+
+      I used lerp() with a factor of 0.08 to move
+      8% toward the target brightness each frame,
+      creating a smoother transition.
     </p>
 
     <p>
-      I used a dark background, minimal
-      typography, and soft lighting to
-      create the feeling of a small
-      nightlight in a dark room.
-    </p>
+      A sine wave with an amplitude of 0.025 creates
+      a subtle breathing effect, and constrain()
+      keeps the resulting brightness between 0 and 1.4.
 
-
-    <h3>Interaction Design</h3>
-
-    <p>
-      <strong>Interaction 1 — Brightness:</strong>
-
-      Turning the physical potentiometer
-      changes the brightness of the virtual
-      chinchilla and its surrounding glow.
-    </p>
-
-    <p>
-      <strong>Interaction 2 — Color:</strong>
-
-      Pressing the physical push button
-      cycles through four color modes:
-      Vanilla, Dream, Ocean, and Peach.
-
-      When the light is on, the physical
-      RGB LED is also updated to the
-      selected color mode.
-    </p>
-
-    <p>
-      <strong>Interaction 3 — Power:</strong>
-
-      Clicking the chinchilla on the webpage
-      turns off the virtual nightlight and
-      sends a command to turn off the physical
-      RGB LED.
-
-      Clicking the same area again restores
-      the light with the selected color
-      and brightness.
-    </p>
-
-
-    <h3>Visual Design</h3>
-
-    <p>
-      I wanted the nightlight to be the
-      main visual focus of the webpage.
-
-      I removed unnecessary headings,
-      descriptions, and decorative interface
-      elements to create a more immersive
-      experience.
-    </p>
-
-    <p>
-      I placed the Arduino connection
-      controls on the upper left, the
-      current light status in the center,
-      and the interaction instructions
-      on the upper right.
-    </p>
-
-    <p>
-      I also changed the connection button
-      from a bordered button to a simple
-      underlined text button because I
-      wanted the interface to feel lighter
-      and less distracting.
-    </p>
-
-    <p>
-      I used CSS gradient masks to soften
-      the edges of the chinchilla image.
-
-      This helps the image and surrounding
-      glow blend into the black background
-      instead of displaying a visible
-      rectangular boundary.
-    </p>
-
-
-    <h3>p5.js and WebSerial Code</h3>
-
-    <p>
-      The p5.js setup() function initializes
-      the canvas and registers the mouse
-      interaction.
-
-      The draw() function continuously
-      updates the chinchilla's brightness,
-      color, and animated glow based on
-      the data received from Arduino.
-    </p>
-
-    <p>
-      I used the Web Serial API to receive
-      sensor readings from the Arduino
-      and send commands back to the
-      physical RGB LED.
+      The RGB and hue rotation values were chosen
+      to create four different color modes.
     </p>
 
     <p>
       <a href="sketch.js" target="_blank" rel="noopener">
-        View Complete p5.js and WebSerial Code ↗
+        View p5.js and WebSerial Code ↗
       </a>
     </p>
 
@@ -725,555 +339,99 @@ void loop() {
       </a>
     </p>
 
-    <p>
-      To connect the physical circuit,
-      open the webpage in a browser that
-      supports WebSerial, such as Chrome
-      or Edge on a computer.
-
-      Connect the Arduino through USB,
-      close the Arduino Serial Monitor,
-      and select the Arduino's serial
-      port after clicking Connect Arduino.
-    </p>
 
 
-    <h2>06. Final Result</h2>
-
-    <p>
-      My final prototype combines physical
-      inputs with a digital nightlight.
-
-      The potentiometer and push button
-      send information from the Arduino
-      to the webpage, while clicking the
-      chinchilla sends information from
-      the webpage back to the Arduino.
-    </p>
-
-    <p>
-      The physical RGB LED represents
-      the virtual nightlight in the
-      physical world.
-
-      I designed the two lights to share
-      the same power state and selected
-      color mode, although their actual
-      colors may look slightly different.
-    </p>
+    <h2>05. Final Result</h2>
 
     <figure>
       <img
         src="a6 demo.gif"
-        alt="Demonstration of the interactive chinchilla nightlight and physical RGB LED"
+        alt="Demonstration of the interactive chinchilla nightlight"
       />
 
       <figcaption>
-        Figure 5. Demonstration of the
-        interaction between the Arduino
-        circuit and the chinchilla webpage.
-
-        The demonstration shows brightness
-        adjustment, color changes, and
-        the webpage controlling the physical
-        RGB LED.
+        My final nightlight in action.
+        Turning the dial changes the brightness,
+        pressing the button changes the color,
+        and clicking the chinchilla turns both
+        lights on or off.
       </figcaption>
     </figure>
 
 
-    <h2>07. Technical Explanation</h2>
+    <h2>06. Reflection and AI Usage</h2>
 
 
-    <h3>Analog Input and Brightness Mapping</h3>
-
-    <p>
-      The potentiometer provides an
-      analog voltage between 0V and 5V.
-
-      The Arduino Uno uses a 10-bit
-      analog-to-digital converter,
-      which provides 1024 possible values.
-    </p>
+    <h3>Concept and Design</h3>
 
     <p>
-      2<sup>10</sup> = 1024
-    </p>
+      My initial idea was to create an interactive
+      virtual lamp. After collecting visual references
+      of silicone nightlights and glowing illustrations,
+      I decided to create a chinchilla-shaped nightlight.
 
-    <p>
-      <strong>analogRead() range: 0–1023</strong>
-    </p>
-
-    <p>
-      I used map() in p5.js to convert
-      the potentiometer reading into
-      a brightness multiplier.
-    </p>
-
-    <pre><code>// Convert the analog reading into a brightness multiplier.
-let targetBrightness = map(potValue, 0, 1023, 0.08, 1.25);</code></pre>
-
-    <p>
-      A reading of 0 corresponds to a
-      brightness multiplier of 0.08.
-
-      A reading of 1023 corresponds
-      to a multiplier of 1.25.
-    </p>
-
-    <p>
-      The minimum multiplier is 0.08
-      instead of 0 so the chinchilla
-      remains slightly visible at its
-      lowest brightness setting.
-
-      Clicking the chinchilla turns
-      the virtual light completely off.
+      I wanted the physical circuit and the virtual
+      nightlight to feel connected rather than
+      function as two separate objects. So I added LED, 
+      button and potentiometer to mimic the interactions of
+      turning on a lamp in real life. 
     </p>
 
 
-    <h3>Smooth Brightness Transition</h3>
+    <h3>Circuit Implementation</h3>
 
     <p>
-      I used lerp() to create a gradual
-      transition between the current
-      brightness and the target brightness.
-    </p>
+      After deciding on the electronic components, 
+      I designed, assembled and tested the physical circuit.
 
-    <pre><code>// Gradually transition toward the target brightness.
-smoothBrightness = lerp(smoothBrightness, targetBrightness, 0.08);</code></pre>
-
-    <p>
-      The value 0.08 means that the
-      current brightness moves 8%
-      of the remaining distance toward
-      the target brightness during
-      each frame.
-
-      This makes the nightlight respond
-      more smoothly instead of changing
-      abruptly.
+      I used ChatGPT to help debugging the schematic 
+      when my circuit didn't work as expected.
     </p>
 
 
-    <h3>Color Cycling</h3>
+    <h3>Code and Debugging</h3>
 
     <p>
-      I used the modulo operator to
-      cycle through four color modes.
-    </p>
+      I used ChatGPT to assist with the Arduino
+      and webpage code, add explanatory comments,
+      and help debug problems during implementation.
 
-    <pre><code>// Cycle through the four available colors.
-colorMode = (colorMode + 1) % 4;</code></pre>
-
-    <p>
-      The modulo operator keeps the
-      color mode between 0 and 3.
-
-      After reaching color mode 3,
-      pressing the button again
-      returns the value to 0.
+      Following ChatGPT's guidance, 
+      I tested the potentiometer and push button
+      using the Serial Monitor and connected the
+      physical circuit to the webpage through WebSerial.
     </p>
 
     <p>
-      The webpage uses this value to
-      change the hue of the chinchilla
-      image and determine which RGB
-      command to send to Arduino.
+      After testing the initial interaction,
+      I decided to change the behavior so that
+      the physical RGB LED and virtual nightlight
+      would turn on and off together.
+
+      I used ChatGPT to help implement and debug
+      these changes and refine the HTML and CSS
+      based on my design decisions.
     </p>
 
 
-    <h3>PWM and RGB Color Mixing</h3>
+    <h3>Image Generation and Documentation</h3>
 
     <p>
-      The RGB LED contains three
-      individually controlled LED channels.
+      I used ChatGPT's image generation feature
+      to create the chinchilla nightlight image
+      based on the visual references I collected.
 
-      I used analogWrite() on pins
-      D9, D10, and D11 to control
-      their PWM duty cycles.
-    </p>
-
-    <p>
-      Arduino uses an 8-bit PWM value
-      between 0 and 255.
-    </p>
-
-    <p>
-      2<sup>8</sup> − 1 = 255
+      I refined the image by removing decorative
+      elements and changing the original blue
+      lighting to a softer, more consistent warm glow.
     </p>
 
     <p>
-      A value of 0 turns a channel off,
-      while a value of 255 keeps the
-      channel fully on.
-
-      Intermediate values adjust the
-      percentage of time the channel
-      remains on.
+      I also used ChatGPT to organize my documentation,
+      improve English grammar, and format the HTML
+      consistently with my previous assignments.
     </p>
 
-    <p>
-      <strong>Vanilla:</strong>
-      RGB (255, 180, 100)
-    </p>
-
-    <p>
-      <strong>Dream:</strong>
-      RGB (180, 100, 255)
-    </p>
-
-    <p>
-      <strong>Ocean:</strong>
-      RGB (80, 255, 220)
-    </p>
-
-    <p>
-      <strong>Peach:</strong>
-      RGB (255, 100, 150)
-    </p>
-
-    <p>
-      These values represent the
-      programmed PWM intensities.
-
-      The actual colors produced by
-      the RGB LED depend on the
-      characteristics and brightness
-      of its individual channels.
-    </p>
-
-
-    <h3>Button Debouncing</h3>
-
-    <p>
-      A mechanical push button can
-      briefly produce multiple HIGH
-      and LOW readings when pressed.
-
-      I used a debounce interval of
-      50 milliseconds to prevent one
-      physical button press from
-      triggering multiple color changes.
-
-      The firmware checks whether the
-      button reading has remained
-      stable before accepting it
-      as a new button state.
-    </p>
-
-
-    <h3>Two-way Serial Communication</h3>
-
-    <p>
-      WebSerial allows the browser
-      to communicate with the Arduino
-      through its USB serial connection.
-    </p>
-
-    <p>
-      <strong>Arduino to Webpage:</strong>
-
-      Arduino sends the potentiometer
-      reading and color mode every
-      50 milliseconds.
-
-      The webpage reads these values
-      and updates the visual state
-      of the chinchilla.
-    </p>
-
-    <p>
-      <strong>Webpage to Arduino:</strong>
-
-      When the user clicks the
-      chinchilla, JavaScript sends
-      a serial command to Arduino.
-
-      Arduino reads the command
-      and updates the RGB LED.
-    </p>
-
-    <p>
-      This creates a two-way
-      interaction between the
-      physical circuit and the
-      digital interface.
-    </p>
-
-
-    <h2>08. Reflection</h2>
-
-    <p>
-      My initial idea was to create
-      an interactive desk lamp.
-
-      After looking at different
-      nightlight designs, I decided
-      to use a chinchilla-shaped
-      silicone nightlight as the
-      visual concept instead.
-    </p>
-
-    <p>
-      I wanted to explore how a
-      relatively simple Arduino
-      circuit could create a more
-      expressive digital experience.
-    </p>
-
-    <p>
-      One of the challenges was
-      understanding how Arduino
-      and a webpage communicate
-      with each other.
-    </p>
-
-    <p>
-      I used the Serial Monitor
-      to check whether the
-      potentiometer and push
-      button were producing
-      the expected values.
-
-      I also learned how to select
-      the Arduino's serial port
-      instead of one of the Bluetooth
-      devices listed in the
-      connection window.
-    </p>
-
-    <p>
-      I initially designed the
-      physical RGB LED to turn on
-      when the chinchilla was clicked.
-
-      However, I wanted the physical
-      and virtual lights to feel
-      like parts of the same object.
-    </p>
-
-    <p>
-      I revised the interaction
-      so that clicking the chinchilla
-      turns both lights off, while
-      pressing the physical button
-      changes their selected color.
-    </p>
-
-    <p>
-      Another challenge was the
-      visual presentation of the
-      glowing image.
-
-      The image originally had
-      a visible rectangular boundary
-      against the webpage background.
-
-      I refined the layout and
-      used CSS masks to create
-      a softer transition between
-      the glow and the dark background.
-    </p>
-
-    <p>
-      This assignment helped me
-      explore how physical computing
-      can be combined with interface
-      design and visual storytelling.
-
-      It also showed me that the
-      complexity of a digital
-      experience does not necessarily
-      depend on the complexity
-      of its physical circuit.
-    </p>
-
-
-    <h2>09. AI Use and Acknowledgments</h2>
-
-
-    <h3>Concept Development and Circuit Design</h3>
-
-    <p>
-      I used ChatGPT to help me
-      interpret the assignment
-      requirements and explore
-      possible circuit designs.
-    </p>
-
-    <p>
-      ChatGPT initially suggested
-      using a potentiometer,
-      a push button, and a
-      single-color LED.
-
-      I decided to use an RGB LED
-      instead and asked how to adapt
-      the circuit using the 330Ω
-      resistors I had available.
-    </p>
-
-    <p>
-      ChatGPT assisted with the
-      proposed schematic, pin
-      assignments, resistor
-      calculations, and explanations
-      of the components.
-
-      I assembled the physical
-      circuit and tested its
-      interaction with the webpage.
-    </p>
-
-
-    <h3>Visual Design and Image Generation</h3>
-
-    <p>
-      I collected visual references
-      of floor lamps, silicone
-      nightlights, glowing animal
-      illustrations, and chinchillas.
-    </p>
-
-    <p>
-      I chose the chinchilla concept
-      and used ChatGPT's image
-      generation feature to create
-      the nightlight image based
-      on these references.
-    </p>
-
-    <p>
-      I refined the generated image
-      by removing decorative elements
-      and changing the original
-      blue and yellow lighting
-      to a more consistent warm glow.
-    </p>
-
-    <p>
-      I also made decisions about
-      the webpage's layout, typography,
-      alignment, interaction instructions,
-      connection button, and overall
-      visual presentation.
-    </p>
-
-
-    <h3>Arduino and Webpage Code</h3>
-
-    <p>
-      I used ChatGPT to generate
-      the initial Arduino firmware,
-      p5.js and WebSerial code,
-      and HTML structure.
-    </p>
-
-    <p>
-      I tested the circuit and
-      webpage, identified interactions
-      that I wanted to change,
-      and asked ChatGPT to help
-      revise the implementation.
-    </p>
-
-    <p>
-      For example, I wanted the
-      physical RGB LED and virtual
-      nightlight to share the
-      same power state rather
-      than operate independently.
-    </p>
-
-    <p>
-      I also used ChatGPT to help
-      debug the webpage, understand
-      serial communication, improve
-      the code comments, and adjust
-      the HTML and CSS layout.
-    </p>
-
-
-    <h3>Examples of AI Prompts</h3>
-
-    <p>
-      The following prompts have
-      been translated into English
-      and shortened for clarity.
-    </p>
-
-    <p>
-      <strong>Prompt 1:</strong>
-
-      "Can I create a chinchilla-shaped
-      silicone nightlight on a black
-      background and simulate its glow
-      through code?"
-    </p>
-
-    <p>
-      <strong>Prompt 2:</strong>
-
-      "I only brought 330Ω resistors.
-      Can I redesign the circuit
-      using an RGB LED?"
-    </p>
-
-    <p>
-      <strong>Prompt 3:</strong>
-
-      "I want the physical LED to
-      change colors with the virtual
-      chinchilla, and clicking the
-      chinchilla should turn both
-      lights completely off."
-    </p>
-
-    <p>
-      <strong>Prompt 4:</strong>
-
-      "The glow has a visible cutoff.
-      Can I make the image blend
-      more naturally into the
-      background and remove the
-      text below it?"
-    </p>
-
-
-    <h3>Documentation</h3>
-
-    <p>
-      I used ChatGPT to help draft
-      and organize my technical
-      explanations, improve English
-      grammar, and format this
-      documentation page consistently
-      with my previous assignments.
-    </p>
-
-
-    <h3>Tools and Libraries</h3>
-
-    <p>
-      <strong>p5.js:</strong>
-      <a href="https://p5js.org/">
-        p5.js Official Website
-      </a>
-    </p>
-
-    <p>
-      <strong>Web Serial API:</strong>
-      <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API">
-        Web Serial API Documentation
-      </a>
-    </p>
-
-    <p>
-      <strong>Arduino:</strong>
-      <a href="https://docs.arduino.cc/hardware/uno-rev3/">
-        Arduino Uno R3 Documentation
-      </a>
-    </p>
 
     <p class="back-link">
       <a href="index.html">← Go Back to Projects</a>
@@ -1281,4 +439,3 @@ colorMode = (colorMode + 1) % 4;</code></pre>
 
   </body>
 </html>
-
