@@ -74,7 +74,35 @@
       color: #22231f;
     }
 
-    /* 2 × 2 Project Grid */
+    /* Final Project spans the full two-column bookshelf. */
+    .shelf .project-row .final-card {
+      grid-column: 1 / -1;
+    }
+
+    /* Show the real Little Nest webpage as an animated cover. */
+    .shelf .project-row .final-card .live-site-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #171638;
+    }
+
+    .shelf .project-row .final-card .live-site-cover iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none; /* Whole card still links to documentation. */
+    }
+
+    /* 2-column Project Grid */
     .shelf .project-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -95,6 +123,10 @@
         grid-template-columns: 1fr;
         gap: 20px;
       }
+
+      .shelf .project-row .final-card .live-site-cover {
+        aspect-ratio: 4 / 3;
+      }
     }
   </style>
 </head>
@@ -112,7 +144,7 @@
           </p>
 
           <h1>
-            Selected Projects<span class="heading-period">.</span>
+            Projects<span class="heading-period"></span>
           </h1>
         </div>
       </div>
@@ -144,7 +176,7 @@
 
             <div class="cover-footer">
               <span>4 LEDs</span>
-              <span>ARDUINO UNO ↗</span>
+              <span>ARDUINO UNO</span>
             </div>
 
           </a>
@@ -173,7 +205,7 @@
 
             <div class="cover-footer">
               <span>LED · PWM</span>
-              <span>EXPERIMENTS ↗</span>
+              <span>EXPERIMENTS</span>
             </div>
 
           </a>
@@ -202,7 +234,7 @@
 
             <div class="cover-footer">
               <span>LIGHT SENSOR</span>
-              <span>ARDUINO UNO ↗</span>
+              <span>ARDUINO UNO</span>
             </div>
 
           </a>
@@ -231,7 +263,7 @@
 
             <div class="cover-footer">
               <span>BUTTON · TILT · SERVO</span>
-              <span>ARDUINO UNO ↗</span>
+              <span>ARDUINO UNO</span>
             </div>
 
           </a>
@@ -260,7 +292,7 @@
 
             <div class="cover-footer">
               <span>IR · MOSFET · MOTOR</span>
-              <span>ARDUINO UNO ↗</span>
+              <span>ARDUINO UNO</span>
             </div>
 
           </a>
@@ -289,7 +321,7 @@
 
             <div class="cover-footer">
               <span>WEB SERIAL · RGB LED</span>
-              <span>INTERACTIVE ↗</span>
+              <span>INTERACTIVE</span>
             </div>
 
           </a>
@@ -304,21 +336,24 @@
             <div class="cover-content">
               <span class="project-number">Final Project</span>
 
-              <h2>LITTLE<br />NEST</h2>
+              <h2>LITTLE NEST</h2>
 
               <p>Interactive Bedtime Phone Dock</p>
             </div>
 
-            <div class="cover-image">
-              <img
-                src="Final Project Interface 1.png"
-                alt="Little Nest bedtime phone dock and pixel-art companion"
-              />
+            <div class="cover-image live-site-cover">
+              <iframe
+                src="final project little nest.html"
+                title="Live animated Little Nest website preview"
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+              ></iframe>
             </div>
 
             <div class="cover-footer">
-              <span>RTC · ULTRASONIC</span>
-              <span>VIEW PROJECT ↗</span>
+              <span>RTC · ULTRASONIC · WEB SERIAL</span>
+              <span>VIEW PROJECT</span>
             </div>
 
           </a>
