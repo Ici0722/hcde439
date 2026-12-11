@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Final Project: Little Nest - HCDE 439</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* Small, project-specific layout adjustments. The main visual
+         style, typography, and colors still come from style.css. */
+
+      /* Editorial tables that match the site's lighter layout. */
+      .documentation-table {
+        width: 100%;
+        max-width: 900px;
+        border-collapse: collapse;
+        border-top: 1px solid rgba(35, 35, 32, 0.32);
+        margin: 1.5rem 0 2.25rem;
+        font-size: 0.97em;
+        line-height: 1.55;
+      }
+      .documentation-table th,
+      .documentation-table td {
+        border: 0;
+        border-bottom: 1px solid rgba(35, 35, 32, 0.16);
+        padding: 0.8rem 0.85rem;
+        text-align: left;
+        vertical-align: top;
+        background: transparent;
+      }
+      .documentation-table th {
+        font-weight: 650;
+        border-bottom-color: rgba(35, 35, 32, 0.38);
+      }
+      .documentation-table td:first-child,
+      .documentation-table th:first-child {
+        padding-left: 0;
+      }
+      .documentation-table td:last-child,
+      .documentation-table th:last-child {
+        padding-right: 0;
+      }
+      .bom-table th:nth-child(2),
+      .bom-table td:nth-child(2) {
+        width: 8.5rem;
+      }
+      .documentation-code { overflow-x: auto; }
+      figure img { max-width: 100%; height: auto; }
+
+      /* Full-width, standard 16:9 YouTube player. The source video is
+         vertical, so YouTube may letterbox it within this landscape frame. */
+      figure.demo-video-figure,
+      figure.process-sketch {
+        margin: 1.8rem 0 2rem;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        max-width: none;
+      }
+      figure.demo-video-figure {
+        max-width: 940px;
+        background: #fff;
+        border: 1px solid rgba(35, 35, 32, 0.10);
+        border-radius: 18px;
+        padding: clamp(0.75rem, 2vw, 1.3rem);
+        overflow: hidden;
+      }
+      .demo-video-frame {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #171717;
+      }
+      .demo-video-frame iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .demo-video-description {
+        margin-top: 1.1rem;
+      }
+      .demo-video-description h3 {
+        margin-top: 0;
+      }
+      .demo-video-description p {
+        max-width: 54rem;
+      }
+      figure.demo-video-figure figcaption {
+        margin-top: 0.7rem;
+      }
+
+      /* Full-size live website preview, framed like the other figures. */
+      figure.webpage-preview-figure {
+        width: 100%;
+        max-width: 940px;
+        margin: 1.6rem 0 2rem;
+        background: #fff;
+        padding: clamp(0.75rem, 2vw, 1.3rem);
+        border: 1px solid rgba(35, 35, 32, 0.10);
+        border-radius: 18px;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .webpage-preview-frame {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #1c193d;
+      }
+      .webpage-preview-frame iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      figure.webpage-preview-figure figcaption {
+        margin-top: 0.75rem;
+      }
+
+      /* Show the early sketch as a smaller, clickable reference beside
+         the explanation, rather than one oversized screenshot card. */
+      .process-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(1.25rem, 4vw, 2.25rem);
+        align-items: start;
+        max-width: 980px;
+        margin-bottom: 2.25rem;
+      }
+      .process-intro-copy h3 {
+        margin-top: 0 !important;
+        padding-top: 0;
+      }
+      .process-intro-copy p:first-of-type {
+        margin-top: 0;
+      }
+      .process-intro-copy {
+        align-self: start;
+      }
+      figure.process-sketch {
+        margin: 0 !important;
+        align-self: start;
+      }
+      .process-sketch a {
+        display: block;
+        width: 100%;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+        line-height: 0;
+      }
+      figure.process-sketch img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 295px;
+        object-fit: contain;
+        object-position: top center;
+        border: 1px solid rgba(35, 35, 32, 0.12);
+        border-radius: 10px;
+        background: #fff;
+      }
+      figure.process-sketch figcaption {
+        margin-top: 0.55rem;
+      }
+
+      @media (max-width: 700px) {
+        .process-intro {
+          grid-template-columns: 1fr;
+        }
+        .demo-video-frame,
+        .webpage-preview-frame {
+          aspect-ratio: 16 / 9;
+        }
+        .webpage-preview-frame {
+          min-height: 220px;
+        }
+        .demo-video-description {
+          max-width: 35rem;
+        }
+        .documentation-table {
+          font-size: 0.88em;
+        }
+        .documentation-table th,
+        .documentation-table td {
+          padding: 0.65rem 0.45rem;
+          overflow-wrap: anywhere;
+        }
+        .bom-table th:nth-child(2),
+        .bom-table td:nth-child(2) {
+          width: 5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <p class="back-link"><a href="index.html">← Go Back to Projects</a></p>
+
+    <h1>Final Project: Little Nest</h1>
+
+    <div class="header">
+      <p>
+        Little Nest is an interactive bedtime phone dock that encourages
+        people to put their phones away through gentle, positive feedback.
+        Instead of sending another screen-time warning, it responds like
+        a small pet that is happy when its owner takes a break.
+      </p>
+      <p>
+        I built it using an Arduino Uno, an ultrasonic sensor, a DS1307
+        real-time clock, an 8×8 LED matrix, a passive buzzer, and a push
+        button. I also created a companion webpage with an animated pixel cat.
+        The physical device works on its own, and the webpage adds another
+        layer of visual feedback when connected through USB.
+      </p>
+    </div>
+
+    <h2>01. Project Overview and Pitch</h2>
+    <h3>What Is the Device?</h3>
+    <p>
+      Little Nest is a small phone dock inside a handmade cardboard enclosure.
+      When I place my phone on the dock, the ultrasonic sensor detects its
+      presence. The Arduino chooses a facial expression and a short sound
+      based on the time of day. A separate push button changes the sound volume.
+    </p>
+
+    <h3>Why Did I Build It?</h3>
+    <p>
+      I wanted to explore a less demanding way to encourage healthier bedtime
+      habits. It is easy to keep using a phone late at night, and reminders
+      about screen time can feel like another notification to dismiss.
+      I was interested in making the action of putting a phone away feel
+      comforting and rewarding instead. Little Nest uses the idea of caring
+      for a small digital companion to make that interaction more playful.
+    </p>
+
+    <h3>How Does It Work?</h3>
+    <p>
+      The sensor measures the distance in front of the dock. When an object
+      stays within the phone-detection range for at least 400 milliseconds,
+      the Arduino registers a phone placement. It uses the RTC to select
+      a mood, updates the LED matrix, and plays a short sound. Removing
+      the phone returns the LED face to its idle expression.
+    </p>
+    <p>
+      Before 9 PM, the LED pet is Happy. From 9:00 to 9:59 PM, it is Calm.
+      From 10 PM to 4:59 AM, it is Sleepy. The webpage uses additional
+      cat artwork to communicate a cozy nighttime atmosphere.
+    </p>
+    <p>
+      <strong>Interactive companion:</strong>
+      <a href="final project little nest.html">Open the Little Nest webpage</a>.
+    </p>
+
+    <h2>02. Final Prototype and Demo Video</h2>
+    <figure>
+      <img
+        src="Final Project Interface 1.png"
+        alt="First view of the Little Nest final prototype and companion interface"
+      />
+      <figcaption>
+        Figure 1. Final prototype view 1 of Little Nest.
+      </figcaption>
+    </figure>
+    <figure>
+      <img
+        src="Final Project Interface 2.png"
+        alt="Second view of the Little Nest final prototype and companion interface"
+      />
+      <figcaption>
+        Figure 2. Final prototype view 2 of Little Nest.
+      </figcaption>
+    </figure>
+
+    <figure class="demo-video-figure">
+      <div class="demo-video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/INXPAOfsHAg"
+          title="Little Nest — Final Project Demo Video"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="demo-video-description">
+        <h3>Little Nest in Action</h3>
+        <p>
+          My demo shows the phone being placed on the dock, the LED
+          expressions and sound feedback, the companion cat reacting
+          on the webpage, and the volume button. Removing the phone
+          returns the physical and virtual pets to their idle states.
+        </p>
+        <p>
+          <a href="https://youtube.com/shorts/INXPAOfsHAg?feature=share"
+             target="_blank" rel="noopener">Watch the demo on YouTube ↗</a>
+        </p>
+      </div>
+      <figcaption>
+        Video 1. Little Nest's phone detection, LED expressions, sounds,
+        volume button, and companion webpage.
+      </figcaption>
+    </figure>
+
+    <p>
+      Because I recorded during the day, I used a separate demo sketch
+      that cycles through simulated times of 8:30 AM, 9:30 PM, and 11:30 PM.
+      This makes it possible to demonstrate all three reactions in one take.
+      The demo mode is for presentation only; the normal sketch uses the RTC.
+    </p>
+
+    <h2>03. Bill of Materials</h2>
+    <p>I used the following components to build my prototype.</p>
+    <table class="documentation-table bom-table">
+      <thead><tr><th>Component</th><th>Quantity</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino Uno</td><td>1</td><td>Reads the inputs and controls all outputs.</td></tr>
+        <tr><td>HC-SR04 ultrasonic sensor</td><td>1</td><td>Detects when the phone is placed on the dock.</td></tr>
+        <tr><td>DS1307 RTC module</td><td>1</td><td>Tracks the time of day even when the webpage is not open.</td></tr>
+        <tr><td>MAX7219 8×8 LED matrix module</td><td>1</td><td>Shows the pet's physical facial expressions.</td></tr>
+        <tr><td>Passive buzzer</td><td>1</td><td>Plays different tones for different moods.</td></tr>
+        <tr><td>Momentary push button</td><td>1</td><td>Cycles through four volume settings.</td></tr>
+        <tr><td>Breadboard and jumper wires</td><td>As needed</td><td>Connect the components to the Arduino.</td></tr>
+        <tr><td>USB data cable</td><td>1</td><td>Powers the Arduino and carries serial messages.</td></tr>
+        <tr><td>Cardboard box, phone support, tape, and mounting materials</td><td>As needed</td><td>Forms the enclosure and supports the phone.</td></tr>
+        <tr><td>Computer with Chrome or Edge</td><td>1 (for webpage)</td><td>Displays the companion webpage using Web Serial.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      I used the Arduino's internal pull-up resistor for the button, so
+      no separate resistor is required for that input. The RTC may use
+      a backup coin-cell battery according to the specific RTC module.
+    </p>
+
+    <h2>04. Circuit Schematic</h2>
+    <p>
+      I created a module-level schematic to plan the connections between
+      the Arduino, phone sensor, timekeeping module, LED matrix, buzzer,
+      and push button. All 5V modules share the Arduino's 5V supply,
+      and all grounds connect to Arduino GND.
+    </p>
+    <figure>
+      <img src="Little-Nest-Schematic.png"
+           alt="Little Nest module-level wiring schematic with Arduino Uno, HC-SR04, DS1307, MAX7219, button, and buzzer" />
+      <figcaption>
+        Figure 3. My module-level circuit schematic. The Arduino receives
+        TRIG/ECHO on D2/D3, the button on D4, and the RTC on I2C pins A4/A5.
+        D9 drives the buzzer, and D10/D11/D13 control the LED matrix.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="Final Project Circuit.png"
+           alt="Final Project Circuit" />
+      <figcaption>
+        Figure 4. My final prototype with the Arduino, ultrasonic sensor, RTC, LED matrix, buzzer, and button mounted inside a cardboard enclosure. 
+        The phone support is visible in front of the sensor.
+      </figcaption>
+    </figure>
+
+    <h2>05. Circuit Implementation and Wiring</h2>
+    <p>
+      I assembled the components on a breadboard and mounted them inside
+      a cardboard enclosure. The ultrasonic sensor faces the phone placement
+      area. The LED matrix is visible from the front, and the button is
+      accessible separately from the dock.
+    </p>
+    <table class="documentation-table">
+      <thead><tr><th>Component pin</th><th>Connect to</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>HC-SR04 VCC / GND</td><td>Arduino 5V / GND</td><td>Sensor power</td></tr>
+        <tr><td>HC-SR04 TRIG</td><td>Arduino D2</td><td>10 µs trigger pulse</td></tr>
+        <tr><td>HC-SR04 ECHO</td><td>Arduino D3</td><td>Pulse duration for distance</td></tr>
+        <tr><td>Push button (two sides)</td><td>Arduino D4 / GND</td><td>INPUT_PULLUP, pressed = LOW</td></tr>
+        <tr><td>DS1307 VCC / GND</td><td>Arduino 5V / GND</td><td>RTC power</td></tr>
+        <tr><td>DS1307 SDA / SCL</td><td>Arduino A4 / A5</td><td>I2C data / clock</td></tr>
+        <tr><td>MAX7219 VCC / GND</td><td>Arduino 5V / GND</td><td>LED power</td></tr>
+        <tr><td>MAX7219 DIN</td><td>Arduino D11</td><td>LED serial data</td></tr>
+        <tr><td>MAX7219 CS</td><td>Arduino D10</td><td>LED chip select</td></tr>
+        <tr><td>MAX7219 CLK</td><td>Arduino D13</td><td>LED clock</td></tr>
+        <tr><td>Passive buzzer + / −</td><td>Arduino D9 / GND</td><td>Low-current passive buzzer</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The button does not need an external pull-down resistor because
+      the sketch uses <code>INPUT_PULLUP</code>. I checked the ground
+      connections and tested each part separately before integrating them.
+    </p>
+    <p>
+      I used the wiring table and circuit image above to document the
+      connections for rebuilding the hardware. The demo video also shows
+      the assembled prototype responding to the phone and volume button.
+    </p>
+
+    <h2>06. Firmware and Technical Implementation</h2>
+    <h3>Phone Detection</h3>
+    <p>
+      The Arduino sends a 10-microsecond pulse through HC-SR04 TRIG
+      and measures the ECHO pulse using <code>pulseIn()</code>.
+      The distance is calculated by multiplying the duration by the
+      speed of sound (approximately 0.0343 cm/µs) and dividing by two,
+      because the sound travels to the object and back.
+    </p>
+    <p>
+      I originally used a larger detection threshold, but the cardboard
+      phone support caused false triggers. I checked the Serial Monitor
+      and found that the empty support was about 8–9 cm away, while
+      placing the phone produced readings of about 1.5–2.5 cm.
+      For this setup I use a detection range of 1.0–3.5 cm and require
+      the reading to remain in the same detected/not-detected state
+      for 400 ms. Since HC-SR04 readings below approximately 2 cm can be
+      unreliable, the phone's physical position still matters.
+    </p>
+
+    <h3>Real-Time Clock and Reactions</h3>
+    <p>
+      The DS1307 RTC is connected through I2C. The normal firmware
+      reads <code>rtc.now()</code> to get the hour. The RTC is only
+      initialized to the sketch's compile time if it has stopped;
+      it is not reset every time the webpage reconnects.
+    </p>
+    <table class="documentation-table">
+      <thead><tr><th>RTC time</th><th>Physical expression</th><th>Sound</th></tr></thead>
+      <tbody>
+        <tr><td>5:00 AM–8:59 PM</td><td>Happy</td><td>Two rising tones</td></tr>
+        <tr><td>9:00–9:59 PM</td><td>Calm</td><td>One gentle tone</td></tr>
+        <tr><td>10:00 PM–4:59 AM</td><td>Sleepy</td><td>Two lower tones</td></tr>
+      </tbody>
+    </table>
+
+    <h3>LED Matrix, Buzzer, and Button</h3>
+    <p>
+      I defined four 8×8 bitmaps for Idle, Happy, Calm, and Sleepy.
+      The <code>showFace()</code> function writes each bitmap to the
+      MAX7219 matrix. I added <code>FACE_ROTATION = 1</code> because
+      the module's physical orientation made the expressions appear sideways.
+      In my current bitmap set, Idle and Calm use the same simple face.
+    </p>
+    <p>
+      The passive buzzer is driven from pin D9. I programmed notes with
+      different frequencies and durations: Happy uses 880 Hz and 1175 Hz,
+      Calm uses 660 Hz, and Sleepy uses 440 Hz and 330 Hz. I change the
+      high/low timing of each note to provide three approximate volume levels,
+      and the fourth level is mute. The button cycles from High to Medium
+      to Low to Mute and back to High. A 50 ms debounce interval prevents
+      one button press from registering multiple times.
+    </p>
+
+    <h3>Arduino and Web Serial Communication</h3>
+    <p>
+      The Arduino uses <code>Serial.begin(9600)</code>. It sends text
+      messages such as <code>Phone placed!</code>, <code>Phone removed!</code>,
+      <code>Current hour: 21</code>, <code>Happy pet!</code>,
+      <code>Calm pet!</code>, and <code>Sleepy pet!</code> to the webpage.
+      The browser reads these messages using the Web Serial API and changes
+      the animated cat accordingly. Web Serial requires a supported browser
+      such as Chrome or Edge, a secure page (HTTPS or localhost), and
+      permission to access the Arduino's serial port.
+    </p>
+
+    <h3>How to Rebuild and Test</h3>
+    <p>
+      To reproduce my prototype, first connect every component using
+      the schematic and wiring table above. Install the Arduino IDE,
+      select <code>Arduino Uno</code> as the board, and install the
+      <code>RTClib</code> and <code>LedControl</code> libraries through
+      Library Manager. The <code>Wire</code> library is included with
+      the Arduino environment.
+    </p>
+    <p>
+      Upload the normal RTC sketch using a USB data cable. Open Serial
+      Monitor at <code>9600 baud</code> and check the distance values
+      with and without the phone. Check that a placement prints
+      <code>Phone placed!</code> and that removing it prints
+      <code>Phone removed!</code>. If the RTC time is incorrect,
+      set the RTC to the correct time before testing the mood logic.
+      Adjust the detection thresholds if the sensor or enclosure
+      is positioned differently from mine.
+    </p>
+    <p>
+      To test the webpage, close Serial Monitor, open the companion
+      page directly in Chrome or Edge through HTTPS or localhost,
+      click the laptop to request the Arduino serial port, and
+      grant permission. The webpage and Serial Monitor cannot both
+      read the same serial port at the same time.
+    </p>
+
+    <h3>Full Arduino Code</h3>
+    <p>
+      This is the normal RTC version of my firmware with the sensor range
+      calibrated for the final phone support. The separate demo version
+      cycles through simulated times for filming.
+    </p>
+<pre class="documentation-code"><code>#include &lt;Wire.h&gt;
+#include &lt;RTClib.h&gt;
+#include &lt;LedControl.h&gt;
+
+const int trigPin = 2;
+const int echoPin = 3;
+const int buttonPin = 4;
+const int buzzerPin = 9;
+
+// Calibrated for this enclosure: stand ~8-9 cm, phone ~1.5-2.5 cm.
+const float detectionDistance = 3.5;
+const byte FACE_ROTATION = 1;
+
+RTC_DS1307 rtc;
+LedControl matrix = LedControl(11, 13, 10, 1);
+
+bool rtcConnected = false;
+bool phonePresent = false;
+bool pendingPhone = false;
+
+int volumeLevel = 3;
+
+unsigned long phoneChangeTime = 0;
+unsigned long buttonChangeTime = 0;
+unsigned long lastDistancePrint = 0;
+
+bool lastButtonReading = HIGH;
+bool buttonState = HIGH;
+
+byte idleFace[8] = {
+  B00000000,
+  B00100100,
+  B00000000,
+  B00000000,
+  B00000000,
+  B00111100,
+  B00000000,
+  B00000000
+};
+
+byte happyFace[8] = {
+  B00000000,
+  B00100100,
+  B00000000,
+  B00000000,
+  B01000010,
+  B00100100,
+  B00011000,
+  B00000000
+};
+
+byte calmFace[8] = {
+  B00000000,
+  B00100100,
+  B00000000,
+  B00000000,
+  B00000000,
+  B00111100,
+  B00000000,
+  B00000000
+};
+
+byte sleepyFace[8] = {
+  B00000000,
+  B00000000,
+  B01100110,
+  B00000000,
+  B00000000,
+  B00011000,
+  B00100100,
+  B00011000
+};
+
+void showFace(byte face[8]) {
+  matrix.clearDisplay(0);
+  for (int row = 0; row &lt; 8; row++) {
+    for (int col = 0; col &lt; 8; col++) {
+      if (face[row] &amp; (B10000000 &gt;&gt; col)) {
+        int newRow = row;
+        int newCol = col;
+
+        if (FACE_ROTATION == 1) {
+          newRow = col;
+          newCol = 7 - row;
+        } else if (FACE_ROTATION == 2) {
+          newRow = 7 - row;
+          newCol = 7 - col;
+        } else if (FACE_ROTATION == 3) {
+          newRow = 7 - col;
+          newCol = row;
+        }
+
+        matrix.setLed(0, newRow, newCol, true);
+      }
+    }
+  }
+}
+
+float readDistance() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  unsigned long duration = pulseIn(echoPin, HIGH, 20000);
+  if (duration == 0) return 999;
+
+  return duration * 0.0343 / 2.0;
+}
+
+// Normal mode: get the actual hour from the DS1307 RTC.
+int getMood() {
+  if (!rtcConnected) return 1;
+
+  DateTime now = rtc.now();
+  int hour = now.hour();
+
+  Serial.print("Current hour: ");
+  Serial.println(hour);
+
+  if (hour &gt;= 22 || hour &lt; 5) return 3;
+  if (hour &gt;= 21) return 2;
+  return 1;
+}
+
+void playNote(int frequency, int durationMs) {
+  if (volumeLevel == 0) {
+    delay(durationMs);
+    return;
+  }
+
+  int dutyPercent = 50;
+  if (volumeLevel == 1) {
+    dutyPercent = 8;
+  } else if (volumeLevel == 2) {
+    dutyPercent = 22;
+  }
+
+  unsigned long periodUs = 1000000UL / frequency;
+  unsigned long highTime = periodUs * dutyPercent / 100;
+  unsigned long lowTime = periodUs - highTime;
+  unsigned long cycles = (unsigned long)durationMs * frequency / 1000;
+
+  for (unsigned long i = 0; i &lt; cycles; i++) {
+    digitalWrite(buzzerPin, HIGH);
+    delayMicroseconds(highTime);
+    digitalWrite(buzzerPin, LOW);
+    delayMicroseconds(lowTime);
+  }
+  digitalWrite(buzzerPin, LOW);
+}
+
+void playSound(int mood) {
+  if (volumeLevel == 0) return;
+
+  if (mood == 1) {
+    playNote(880, 120);
+    delay(80);
+    playNote(1175, 180);
+  } else if (mood == 2) {
+    playNote(660, 200);
+  } else {
+    playNote(440, 250);
+    delay(80);
+    playNote(330, 300);
+  }
+  digitalWrite(buzzerPin, LOW);
+}
+
+void reactToPhone() {
+  int mood = getMood();
+
+  if (mood == 1) {
+    showFace(happyFace);
+    Serial.println("Happy pet!");
+  } else if (mood == 2) {
+    showFace(calmFace);
+    Serial.println("Calm pet!");
+  } else {
+    showFace(sleepyFace);
+    Serial.println("Sleepy pet!");
+  }
+
+  playSound(mood);
+}
+
+void checkButton() {
+  bool reading = digitalRead(buttonPin);
+
+  if (reading != lastButtonReading) {
+    buttonChangeTime = millis();
+  }
+
+  if (millis() - buttonChangeTime &gt; 50) {
+    if (reading != buttonState) {
+      buttonState = reading;
+      if (buttonState == LOW) {
+        volumeLevel--;
+        if (volumeLevel &lt; 0) volumeLevel = 3;
+
+        Serial.print("Volume level: ");
+        Serial.println(volumeLevel);
+
+        if (volumeLevel == 3) {
+          Serial.println("High volume");
+        } else if (volumeLevel == 2) {
+          Serial.println("Medium volume");
+        } else if (volumeLevel == 1) {
+          Serial.println("Low volume");
+        } else {
+          Serial.println("Muted");
+        }
+
+        if (volumeLevel &gt; 0) playNote(1000, 100);
+      }
+    }
+  }
+
+  lastButtonReading = reading;
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(buzzerPin, OUTPUT);
+  digitalWrite(buzzerPin, LOW);
+
+  matrix.shutdown(0, false);
+  matrix.setIntensity(0, 5);
+  matrix.clearDisplay(0);
+  showFace(idleFace);
+
+  rtcConnected = rtc.begin();
+  if (rtcConnected) {
+    if (!rtc.isrunning()) {
+      rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+      Serial.println("RTC time initialized.");
+    }
+    Serial.println("RTC connected.");
+  } else {
+    Serial.println("RTC not found.");
+  }
+
+  Serial.println("Little Nest is ready!");
+  Serial.println("Starting volume: High");
+}
+
+void loop() {
+  checkButton();
+
+  float distance = readDistance();
+  if (millis() - lastDistancePrint &gt;= 500) {
+    Serial.print("Distance: ");
+    Serial.println(distance);
+    lastDistancePrint = millis();
+  }
+
+  // A valid phone reading falls inside this close range.
+  bool detected = distance &gt;= 1.0 &amp;&amp; distance &lt;= detectionDistance;
+
+  if (detected != pendingPhone) {
+    pendingPhone = detected;
+    phoneChangeTime = millis();
+  }
+
+  if (millis() - phoneChangeTime &gt;= 400) {
+    if (phonePresent != pendingPhone) {
+      phonePresent = pendingPhone;
+      if (phonePresent) {
+        Serial.println("Phone placed!");
+        reactToPhone();
+      } else {
+        Serial.println("Phone removed!");
+        showFace(idleFace);
+      }
+    }
+  }
+
+  delay(50);
+}
+</code></pre>
+
+    <h2>07. Interactive Webpage</h2>
+    <p>
+      In addition to the physical device, I designed a pixel-art companion
+      webpage. The scene includes a nighttime window, a laptop used as
+      the connection button, a blanket, and an animated pixel cat.
+      The cat reacts when the Arduino detects the phone and returns to
+      its idle animation when the phone is removed.
+    </p>
+    <p>
+      <a href="final project little nest.html" target="_blank" rel="noopener">
+        Experience the Little Nest Interactive Webpage ↗
+      </a>
+    </p>
+    <figure class="webpage-preview-figure">
+      <div class="webpage-preview-frame">
+        <iframe
+          src="final project little nest.html"
+          title="Little Nest — Live Interactive Webpage"
+          loading="lazy"
+          allow="serial"
+        ></iframe>
+      </div>
+      <figcaption>
+        Figure 4. Live preview of the Little Nest companion webpage.
+        Click the pixel laptop to connect an Arduino, or open the
+        standalone webpage using the link above.
+      </figcaption>
+    </figure>
+
+    <p>
+      The webpage communicates with the Arduino using USB serial data
+      at 9600 baud. The physical LED expressions and the web cat use
+      different artwork: the nighttime web states include a sleeping
+      <code>zzz</code> cat and a later-night cat, while the physical LED
+      follows the RTC's Happy/Calm/Sleepy logic. The webpage's normal
+      clock shows the computer's local time. For the demonstration, I used
+      a separate HTML mode that displays the simulated times and advances
+      to the next time after the phone is removed.
+    </p>
+    <p>
+      The webpage is optional: the Arduino can still show expressions,
+      make sounds, and respond to the button when powered without a laptop.
+    </p>
+
+    <h2>08. Design Process, Challenges, and Reflection</h2>
+    <div class="process-intro">
+      <div class="process-intro-copy">
+        <h3>Coming Up with the Idea</h3>
+        <p>
+          I started with the question of how a physical computing device
+          could help someone put their phone away before bedtime. Rather than
+          designing another alert, I chose a small pet as a positive reward.
+        </p>
+        <p>
+          I wanted the interaction to feel quiet, friendly, and suitable
+          for a bedroom environment. This early concept helped me plan
+          the phone dock, time-based reactions, and simple pet feedback.
+        </p>
+      </div>
+      <figure class="process-sketch">
+        <a href="final-project-sketch.png" target="_blank" rel="noopener"
+           aria-label="Open the original Little Nest concept sketch at full size">
+          <img
+            src="final-project-sketch.png"
+            alt="Early Little Nest concept sketch and project planning sheet"
+          />
+        </a>
+        <figcaption>
+          Figure 5. Early concept and planning. Click to view full size.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Building the First Prototype</h3>
+    <p>
+      I began by testing the ultrasonic sensor, LED matrix, buzzer,
+      button, and RTC as individual components. Then I integrated them
+      into one circuit and developed the code that connects phone placement
+      to a time-dependent response. I used serial messages to check
+      the sensor and RTC readings while the hardware was running.
+    </p>
+
+    <h3>Designing the Physical and Digital Experience</h3>
+    <p>
+      I assembled a cardboard enclosure to hold the phone and expose
+      the sensor, LED face, and volume button. I also designed a
+      matching pixel-art webpage. The web companion gave me more
+      room to communicate emotion through a blinking cat and its
+      movements, while the physical LED matrix kept the feedback simple.
+    </p>
+
+    <h3>Challenges and Iterations</h3>
+    <p>
+      One early challenge was getting accurate time-based reactions.
+      I learned that the RTC needed to keep its stored time when the
+      serial connection restarted, so I changed the initialization
+      to update the RTC only when it was not running.
+      Another issue was the orientation of the LED matrix, which
+      required rotating the bitmap patterns in code.
+    </p>
+    <p>
+      The phone stand also created a sensor problem. With a larger
+      distance range, the Arduino mistook the stand for the phone;
+      with a smaller range, it missed the phone completely. The Serial
+      Monitor showed that the empty stand and placed phone had different
+      distances, so I calibrated the detection range around the actual
+      phone readings instead of repeatedly guessing.
+    </p>
+    <p>
+      I also had to debug the connection between Arduino and the web
+      browser. I learned to close Serial Monitor before opening the
+      same port in Chrome, check that the browser could access the
+      serial device, and test the UART messages one step at a time.
+      For filming, I built a separate demo mode to show different
+      bedtime reactions without waiting for the real time to change.
+    </p>
+
+    <h3>What I Learned</h3>
+    <p>
+      This project taught me that hardware readings depend on the
+      physical enclosure, not just the component or the code.
+      I also learned to separate timekeeping, sensor detection,
+      output feedback, and browser communication so I could debug
+      each part independently. The most important design lesson was
+      that an interaction can encourage a habit through a warm,
+      playful response rather than a warning or restriction.
+    </p>
+    <p>
+      If I continue this project, I would improve the enclosure,
+      make the sensor positioning more reliable, and test whether
+      using Little Nest over several evenings actually helps people
+      reduce late-night phone use.
+    </p>
+
+    <h2>09. AI Use and Acknowledgments</h2>
+    <p>
+      I used ChatGPT to help draft and revise parts of my Arduino and
+      webpage code, explain concepts such as ultrasonic sensing, I2C,
+      and serial communication, troubleshoot RTC initialization,
+      distance thresholds, and browser connection issues, and edit
+      the English and HTML documentation. I assembled and tested
+      the physical prototype, used Serial Monitor observations to
+      check the behavior, and revised the design through testing.
+      I reviewed the generated code and explanations against the
+      device's actual behavior.
+    </p>
+    <p>
+      Libraries used: <a href="https://github.com/adafruit/RTClib">RTClib</a>
+      and <a href="https://github.com/wayoda/LedControl">LedControl</a>.
+      The Arduino core libraries <code>Wire.h</code> and Serial communication
+      support are also used.
+    </p>
+
+    <p class="back-link"><a href="index.html">← Go Back to Projects</a></p>
+  </body>
+</html>
